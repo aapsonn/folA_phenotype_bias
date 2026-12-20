@@ -1,9 +1,8 @@
-# Phenotype bias can overpower natural selection during protein evolution — code
+# Code for Phenotype bias can overpower natural selection during protein evolution
 
-Andrei Papkou (aapsonn@gmail.com), Andreas Wagner
+Andrei Papkou (aapsonn@gmail.com)
 
-Code to reproduce the landscapes, statistics and figures of the manuscript from the DHFR fitness
-data of Papkou et al. 2023 (*Science* 382, eadh3860; data on Zenodo, record 13837982).
+Code to reproduce the results, statistics and figures of the manuscript. Input data is taken from the previous study Papkou et al. 2023 (*Science* 382, eadh3860; data on Zenodo, record 13837982).
 
 ## Layout
 

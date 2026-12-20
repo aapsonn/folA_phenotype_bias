@@ -35,17 +35,7 @@ wilcox.test(Fitness_diff ~ aa_change_chr, data = data)
 # data %>%  filter(aa_change_chr=="nonsyn") %>% pull(Fitness_diff)
 
 data %>% 
-    mutate (col =case_when(
-            aa_change_chr == "syn" & BH>=0.05 ~ "syn, nonsign" ,
-            aa_change_chr == "syn" & BH<0.05 ~ "syn, signif",
-            aa_change_chr == "nonsyn" & BH>=0.05 ~ "nonsyn, nonsign",
-            aa_change_chr == "nonsyn" & BH<0.05 ~ "nonsyn, signif" ),
-            Fitness_diff =  Fitness_to - Fitness_from,
-            sign = ifelse(BH<0.05,"sign","nonsig")) %>%
-            mutate(col=fct_relevel(col,"nonsyn, signif","nonsyn, nonsign","syn, signif","syn, nonsign" )) -> data_to_plot2
-
-xtabs(~col,data_to_plot2)
-xtabs(~col,data_to_plot2) %>% prop.table()
+    mutate(Fitness_diff =  Fitness_to - Fitness_from) -> data_to_plot2
 
 median_cut_off = data %>% filter(aa_change_chr == "syn") %>% pull(Fitness_diff) %>% median
 
@@ -60,10 +50,10 @@ data_to_plot2 %>% group_by(aa_change_chr) %>%
             )
 
 data_to_plot2 %>% 
-    ggplot(aes(x=Fitness_diff,fill=col))+
+    ggplot(aes(x=Fitness_diff,fill=aa_change_chr))+
     geom_histogram(binwidth=0.01)+
     #geom_histogram(bins=100,position = position_identity())+
-    scale_fill_manual(values=c("firebrick","firebrick1","steelblue","steelblue1"),name="Substitution")+
+    scale_fill_manual(values=c("firebrick2","steelblue2"),labels=c("nonsynonymous","synonymous"),name="Substitution")+
     ylab("Count")+
     xlab("Absolute fitness effect of single nucleotide substuitution")+
     theme_linedraw2()
@@ -72,10 +62,10 @@ data_to_plot2 %>%
 ggsave("figures/figS3_fitness_effects.pdf",width=5.5,height = 2.2)
 
 data_to_plot2 %>% 
-    ggplot(aes(x=Fitness_diff,fill=col))+
+    ggplot(aes(x=Fitness_diff,fill=aa_change_chr))+
     geom_histogram(binwidth=0.01)+
     #geom_histogram(bins=100,position = position_identity())+
-    scale_fill_manual(values=c("firebrick","firebrick1","steelblue","steelblue1"),name="Substitution")+
+    scale_fill_manual(values=c("firebrick2","steelblue2"),labels=c("nonsynonymous","synonymous"),name="Substitution")+
     geom_vline(xintercept = 0.06,color = "black")+
     ylab("Count")+
     xlab("Absolute fitness effect of single nucleotide substuitution")+

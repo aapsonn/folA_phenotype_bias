@@ -3,8 +3,6 @@
 # From the DHFR fitness data and the genotype graph of Papkou et al. 2023 (Zenodo 13837982):
 #   in_data/fitness_data_wt.csv           fitness of all genotypes (incl. wild type)
 #   in_data/graph_largest_component.rds   directed single-nucleotide graph (largest component)
-#   in_data/distDF_fitness.rds            fitness of all single-nucleotide genotype pairs
-#   in_data/fitness_diff_wald_test_data.RDS  test of the fitness difference of each pair
 # Writes out_data/00.make_network/* and out_data/03.compare_aa_langscape_de/graph_nuc.rds (D/E genotype landscape).
 # Code from 00.make_network/01.script.ipynb and 05.analyse_sets/01.synonymous_set.ipynb.
 # Run from the repository root:  Rscript scripts/01.landscape/01.make_landscape.R
@@ -49,70 +47,6 @@ E(mygraph)$aa_to   <- V(mygraph)$aa[match(ends_m[, 2], V(mygraph)$name)]
 E(mygraph)$aa_change_chr <- case_when(
     E(mygraph)$aa_from == E(mygraph)$aa_to ~ "syn",
     E(mygraph)$aa_from != E(mygraph)$aa_to ~ "nonsyn")
-# edge p-values: test of the fitness difference of each genotype pair, BH-adjusted over all pairs
-# (cells 2-7 of 00.make_network/01.script.ipynb, run on the archive files)
-
-# import fitness data, hamming distance 1
-distDF_fitness = readRDS("in_data/distDF_fitness.rds")  %>% 
-   filter(hamm.dist==1)
-
-dim(distDF_fitness)
-head(distDF_fitness)
-
-# set Fitness >= threshold, remove pairs with Fitness difference = 0
-threshold= get_threshold()
-
-distDF_fitness$Fitness_to [distDF_fitness$Fitness_to < threshold] = threshold
-distDF_fitness$Fitness_from [distDF_fitness$Fitness_from < threshold] = threshold
-
-distDF_fitness_0 = distDF_fitness %>% 
-        mutate(Fitness_diff = Fitness_to - Fitness_from) %>%
-        filter(Fitness_diff!=0)
-
-nrow(distDF_fitness)
-nrow(distDF_fitness_0)
-
-nrow(distDF_fitness_0)/nrow(distDF_fitness)
-
-## flip pairs so that genotypes with smaller fitness are in the from column
-
-distDF_fitness_0_aligned = 
-    distDF_fitness_0 %>% filter(Fitness_diff>0) %>% rbind (.,
-        distDF_fitness_0 %>% filter(Fitness_diff<0) %>% 
-                        rename (from=to,to=from,
-                                Fitness_from=Fitness_to,Fitness_to=Fitness_from) %>% 
-                        mutate(Fitness_diff=Fitness_diff*(-1)) %>%
-                        select( from,to,hamm.dist,Fitness_to,Fitness_from,Fitness_diff)
-                )
-
-nrow(distDF_fitness_0_aligned)
-
-## import p-value data
-edge_data = readRDS("in_data/fitness_diff_wald_test_data.RDS")
-edge_data = edge_data %>% select(from, to, m_p.value)
-head(edge_data)
-dim(edge_data)
-
-## flip from and to columns and rbind to original data (needed to merge with fitness data later on)
-
-edge_data = edge_data %>% select(from = to,to = from,m_p.value) %>% rbind(.,edge_data)
-dim(edge_data)
-
-edge_data_to_make_graph = distDF_fitness_0_aligned %>% left_join(.,edge_data, by=c("from","to")) 
-
-edge_data_to_make_graph$BH = p.adjust(edge_data_to_make_graph$m_p.value, method = "BH")
-
-dim(distDF_fitness_0_aligned)
-dim(edge_data_to_make_graph)
-head(edge_data_to_make_graph)
-summary(edge_data_to_make_graph$BH)
-
-ed <- as_data_frame(mygraph, what = "edges") %>% select(from, to) %>%
-    left_join(edge_data_to_make_graph %>% select(from, to, m_p.value, BH), by = c("from", "to"))
-stopifnot(nrow(ed) == ecount(mygraph))
-E(mygraph)$m_p.value <- ed$m_p.value
-E(mygraph)$BH <- ed$BH
-
 saveRDS(mygraph, sprintf("%s/graph01.RDS", out_path))
 
 # D/E landscape analysed in the paper (14,853 genotypes)
