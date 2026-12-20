@@ -9,7 +9,6 @@ options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
 suppressMessages({
-    library(Biostrings)
     library(tidyverse)
     library(data.table)
     library(igraph)
@@ -175,7 +174,6 @@ fig(7.2, 9.4)
 fig_findability_correlations_6panel
 
 # --- notebook cell 11
-library(svglite)
 ggsave(file.path(fig_path, "fig2_findability_correlations_6panel.png"),
        fig_findability_correlations_6panel, width = 7.2, height = 9.4, dpi = 300)
 ggsave(file.path(fig_path, "fig2_findability_correlations_6panel.pdf"),

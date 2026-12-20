@@ -10,10 +10,7 @@ options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
 suppressMessages({
-    library(Biostrings)
     library(tidyverse)
-    library(data.table)
-    library(igraph)
 })
 
 suppressMessages({

@@ -7,9 +7,7 @@
 options(warn = -1)
 
 suppressMessages({
-    library(Biostrings)
     library(tidyverse)
-    library(data.table)
 })
 
 

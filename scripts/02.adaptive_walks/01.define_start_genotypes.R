@@ -8,8 +8,6 @@
 options(warn = -1)
 suppressMessages({
     library(tidyverse)
-    library(data.table)
-    library(igraph)
 })
 suppressMessages({
     source("lib/save_read_fast.R")

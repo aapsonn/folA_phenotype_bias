@@ -8,7 +8,6 @@ options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
 suppressMessages({
-    library(Biostrings)
     library(tidyverse)
     library(data.table)
     library(igraph)
@@ -26,7 +25,7 @@ graph_path <- "out_data/03.compare_aa_langscape_de"
 
 # --- notebook cell 1
 df_graphs = data.frame(
-    walk_path = c("walks_nuc_N1e8_from_0.1lowest_balanced.rds"),
+    walk_path = c("walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds"),
     graph_path = c("graph_nuc.rds"),
     graph = c("nuc_kimura"),
     genotype_string_len = c(9)

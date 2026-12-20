@@ -2,7 +2,6 @@
 # Summarise raw simuPOP output of one condition: first generation at which each genotype reaches a frequency >= 10%
 # in each population. Run in ~/simul_test on the cluster, e.g.:  Rscript calculate_10_fix_freq.r --folder n1000m1e-3 --pop_size 1000 --mut 1e-3
 # Writes <folder>_time.rds (used by scripts/03.figures/figS9_S10_S11_individual_based.R).
-library(pracma)
 library(tidyverse)
 library(data.table)
 library(argparse)

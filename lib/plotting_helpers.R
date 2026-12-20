@@ -1,6 +1,5 @@
 
 ## from https://github.com/lpantano/DEGreport/blob/master/R/geom_cor.R
-library(gridExtra)
 library(grid)
 #library(extrafont)
 
@@ -141,16 +140,6 @@ theme_linedraw2 = function (...) {
  
 }
 
-
-theme_linedraw2a = function (base_font="Arial",...) {
- require("extrafont")
- theme_linedraw(...)+
- theme (strip.background=element_blank(),
- strip.text=element_text(color="black"),
- panel.grid=element_line(color="grey")
- )
- 
-}
 
 ### installing fonts
 # remotes::install_version("Rttf2pt1", version = "1.3.8")
