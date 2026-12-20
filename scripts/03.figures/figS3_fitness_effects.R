@@ -10,6 +10,7 @@ pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
 suppressMessages({
     library(tidyverse)
+    library(cowplot)
 })
 
 suppressMessages({
@@ -49,7 +50,7 @@ data_to_plot2 %>% group_by(aa_change_chr) %>%
             IQR(Fitness_diff),
             )
 
-data_to_plot2 %>% 
+p_main <- data_to_plot2 %>% 
     ggplot(aes(x=Fitness_diff,fill=aa_change_chr))+
     geom_histogram(binwidth=0.01)+
     #geom_histogram(bins=100,position = position_identity())+
@@ -59,9 +60,7 @@ data_to_plot2 %>%
     theme_linedraw2()
 
 
-ggsave("figures/figS3_fitness_effects.pdf",width=5.5,height = 2.2)
-
-data_to_plot2 %>% 
+p_inset <- data_to_plot2 %>% 
     ggplot(aes(x=Fitness_diff,fill=aa_change_chr))+
     geom_histogram(binwidth=0.01)+
     #geom_histogram(bins=100,position = position_identity())+
@@ -73,4 +72,7 @@ data_to_plot2 %>%
     theme_linedraw2(base_size=11)+
     theme(legend.position = "none",axis.title=element_blank())
 
-ggsave("figures/figS3_fitness_effects_inset.pdf",width=2,height =1.35)
+# inset placed in the upper right of the main panel
+p_s3 <- ggdraw(p_main) + draw_plot(p_inset, x = 0.37, y = 0.43, width = 0.33, height = 0.52)
+ggsave("figures/figS3_fitness_effects.pdf", p_s3, width=5.5, height = 2.2)
+ggsave("figures/figS3_fitness_effects.png", p_s3, width=5.5, height = 2.2, dpi = 300)
