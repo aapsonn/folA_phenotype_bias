@@ -16,7 +16,7 @@ suppressMessages({
 out_path <- "out_data/11.low10_balanced"
 dir.create(out_path, showWarnings = FALSE, recursive = TRUE)
 
-aa_graph <- readRDS("out_data/03.compare_aa_langscape_de/graph_mean_aa.rds")
+aa_graph <- readRDS("out_data/03.compare_aa_langscape_de/graph_mean_aa_any.rds")
 
 vs <- aa_graph %>% V %>% vs_dt
 

@@ -5,7 +5,7 @@
 #   in_data/graph_largest_component.rds   directed single-nucleotide graph (largest component)
 #   in_data/distDF_fitness.rds            fitness of all single-nucleotide genotype pairs
 #   in_data/fitness_diff_wald_test_data.RDS  test of the fitness difference of each pair
-# Writes out_data/00.make_network/*.
+# Writes out_data/00.make_network/* and out_data/03.compare_aa_langscape_de/graph_nuc.rds (D/E genotype landscape).
 # Code from 00.make_network/01.script.ipynb and 05.analyse_sets/01.synonymous_set.ipynb.
 # Run from the repository root:  Rscript scripts/01.landscape/01.make_landscape.R
 
@@ -117,37 +117,13 @@ saveRDS(mygraph, sprintf("%s/graph01.RDS", out_path))
 
 # D/E landscape analysed in the paper (14,853 genotypes)
 mygraph_de <- induced_subgraph(mygraph, intersect(V(mygraph)$name, lib_metadata_de$SV))
-saveRDS(mygraph_de, sprintf("%s/graph_nuc_de.rds", out_path))
+dir.create("out_data/03.compare_aa_langscape_de", showWarnings = FALSE, recursive = TRUE)
+saveRDS(mygraph_de, "out_data/03.compare_aa_langscape_de/graph_nuc.rds")
 
 import_network_de() %>% V %>% vs_dt -> vs_data_de
 import_network_de() %>% E %>% es_dt -> es_data_de
 saveRDS(vs_data_de, sprintf("%s/vertices_metadata_de.RDS", out_path))
 saveRDS(es_data_de, sprintf("%s/edge_metadata_de.RDS", out_path))
-
-# genotypes and subgraph of each amino acid sequence (phenotype)
-vs_data_de %>% pull(aa) %>% unique() -> aa_de
-lapply(aa_de, function(AA) {
-    vs_data_de %>% filter(aa == AA) %>% pull(name) %>% unique
-}) -> aa_sv_list
-names(aa_sv_list) <- aa_de
-saveRDS(aa_sv_list, sprintf("%s/aa_sv_list_de.rds", out_path))
-
-lapply(aa_de, function(AA) induced_subgraph(mygraph_de, aa_sv_list[[AA]])) -> aa_graph_list
-names(aa_graph_list) <- aa_de
-saveRDS(aa_graph_list, sprintf("%s/aa_graph_list_de.rds", out_path))
-
-list_subgraphs <- readRDS(sprintf("%s/aa_graph_list_de.rds", out_path))
-lapply(list_subgraphs, function(sG) {
-    fitness <- V(sG)$Fitness
-    data.table(
-        aa = first(V(sG)$aa),
-        mean.fitness = mean(fitness),
-        median.fitness = median(fitness),
-        sd.fitness = sd(fitness),
-        ecount = ecount(sG),
-        vcount = vcount(sG))
-}) %>% rbindlist -> subgraph_stats
-saveRDS(subgraph_stats, sprintf("%s/subgraph_stats_de.RDS", out_path))
 
 # genetic code table (codon, amino acid)
 saveRDS(data.frame(codon = names(GENETIC_CODE), aa = unname(GENETIC_CODE)),
@@ -155,4 +131,4 @@ saveRDS(data.frame(codon = names(GENETIC_CODE), aa = unname(GENETIC_CODE)),
 
 cat("genotype graph:", vcount(mygraph), "genotypes,", ecount(mygraph), "edges\n")
 cat("D/E landscape: ", vcount(mygraph_de), "genotypes,", ecount(mygraph_de), "edges,",
-    length(aa_de), "phenotypes\n")
+    length(unique(vs_data_de$aa)), "phenotypes\n")

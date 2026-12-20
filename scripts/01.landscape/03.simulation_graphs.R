@@ -1,6 +1,6 @@
 # Author: Andrei Papkou (aapsonn@gmail.com)
 # Step 3. Graphs for the adaptive-walk simulations (Kimura fixation probabilities; equal-fitness control).
-# Code from 03.compare_aa_langscape_de/02.prepare_adj_matrix.ipynb (cells 1, 4, 5, 8, 9, 10, 11).
+# Code from 03.compare_aa_langscape_de/02.prepare_adj_matrix.ipynb (cells 1, 4, 5, 8, 10, 11).
 # Writes out_data/03.compare_aa_langscape_de/graph_for_simul_*.rds
 # Run from the repository root:  Rscript scripts/01.landscape/03.simulation_graphs.R
 
@@ -89,10 +89,6 @@ saveRDS(prepare_graph_for_simulation (Gn,N=1e2,keep_peaks = T),sprintf("%s/graph
 
 saveRDS(prepare_graph_for_simulation (Gn,N=1e1,keep_peaks = T),sprintf("%s/graph_for_simul_nuc_N1e1.rds",out_path))
 rm(Gn)
-
-# genotype landscape, N = 1e4
-Gn = readRDS(file = sprintf("%s/graph_nuc.rds", out_path))
-saveRDS(prepare_graph_for_simulation (Gn,N=1e4,keep_peaks = T),sprintf("%s/graph_for_simul_nuc_N1e4.rds",out_path))
 
 # equal-fitness landscape: all steps equally likely
 ### prepare graph for neutral random walks 

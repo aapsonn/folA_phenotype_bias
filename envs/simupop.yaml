@@ -6,4 +6,4 @@ dependencies:
   - python=3.9
   - simupop=1.1.10.9
   - numpy
-  - pandas              # 02.save_genotype_dict.py
+  - pandas              

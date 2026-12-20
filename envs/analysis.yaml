@@ -16,6 +16,6 @@ dependencies:
   - r-stringdist=0.9.17
   - r-foreach=1.5.2
   - r-doparallel=1.0.17
-  - r-argparse          # walk script (cluster)
+  - r-argparse         
   - r-svglite=2.2.2
   - bioconductor-biostrings=2.78.0

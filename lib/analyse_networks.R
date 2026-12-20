@@ -223,26 +223,6 @@ path_to_dt_annotate <- function(walks_data, graph = import_network(),genotype_st
     return(data)
 }
 
-get_graph_exit_points = function(AA, directed_graph, graph_for_sim ){
-
-    ego(directed_graph, order=1, nodes = get_sv_aa (AA), mode="out") %>% 
-        lapply(.,as_ids) %>% 
-         unlist %>% 
-         unique -> ego_nodes
-    
-   # print(length(ego_nodes))
-  
-   ind.graph = induced_subgraph(graph = graph_for_sim, vids = ego_nodes) 
-
-   Es = E(ind.graph)
-
-   Es_remove = Es[!{tail_of(ind.graph,Es) %>% as_ids } %in% get_sv_aa(AA)]
-   
-   delete.edges(ind.graph, Es_remove) 
-   
-
-}
-
 break_cycles = function(graph) {
 
 if( is.null(E(graph)$fix_prob_norm) ) stop("require attribute fix_prob_norm")
@@ -311,54 +291,3 @@ prepare_graph_for_simulation = function(graph,N,keep_peaks = T){
     return(graph_combined)
 }
 
-
-compute_probabilities_exit = function(graph,AA){
-
-    if(is_dag(graph)==FALSE){
-
-        graph = break_cycles(graph)
-    }
-   
-    vert_top_sort = topological.sort(graph, mode = "out") %>% as_ids
-     
-    edges_data = E(graph) %>% es_dt %>% select(edge, from,to,fix_prob_norm) 
-
-    aa_set = get_sv_aa (AA)
-
-    # initialize data
-    mask = vert_top_sort %in% aa_set
-
-    res = data.frame(v = vert_top_sort, sum_prob=0)
-
-    res$sum_prob[mask] = 1/sum(mask)
-   
-
-    no_incoming = degree(graph,v=vert_top_sort, mode="in")==0
-    # itterate over vertices
-    for (v in vert_top_sort[!no_incoming]){
-        
-        es = edges_data [to == v] %>% pull(edge)
-    
-        # sum incoming edges sums
-        if(length(es)>0){
-            sum_prob = 0
-            for (e in es){
-                a_tail = edges_data$from[edges_data$edge == e]
-                fx_prob = edges_data$fix_prob_norm[edges_data$edge==e]
-                sum_prob_prev = res$sum_prob[res$v==a_tail]
-                sum_prob = sum_prob + (fx_prob * sum_prob_prev)
-              
-                
-            }
-
-           res$sum_prob[res$v==v] = sum_prob
-            
-        }
-
-    }
-
-    res$sum_prob = res$sum_prob/sum(res$sum_prob)
-
-    return (res)
-
-}

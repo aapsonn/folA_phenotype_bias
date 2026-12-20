@@ -16,5 +16,7 @@ Rscript scripts/02.adaptive_walks/01.define_start_genotypes.R
 for s in scripts/03.figures/*.R scripts/04.statistics/*.R; do
     name=$(basename "$s" .R)
     echo "$name"
-    Rscript "$s" > "stats/$name.txt"
+    out=$(Rscript "$s")
+    # keep a stats file only if the script printed something
+    if [ -n "$out" ]; then printf '%s\n' "$out" > "stats/$name.txt"; fi
 done
