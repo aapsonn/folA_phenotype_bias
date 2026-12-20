@@ -3,7 +3,6 @@
 # Code from 11.low10_balanced/figure_phenotype_findability_recursive_nuc.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/fig4c_figS6_recursive_model.R > stats/fig4c_figS6_recursive_model.txt
 
-# --- notebook cell 0
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -14,7 +13,6 @@ suppressMessages({
 })
 
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/plotting_helpers.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
@@ -24,7 +22,6 @@ out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 my_palette = c("#0072B2", "#E69F00", "#009E73")
 
-# --- notebook cell 1
 break_cycles = function(graph) {
     if (is.null(E(graph)$fix_prob_norm)) stop("require attribute fix_prob_norm")
     feedback_arc_set(graph, weights = E(graph)$fix_prob_norm) -> edges_to_remove
@@ -106,7 +103,6 @@ count_visits_aa = function(path_walks, graph, nuc_to_aa) {
         rename(v = aa)
 }
 
-# --- notebook cell 2
 walks_nuc_path = sprintf("%s/walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds", out_path)
 
 graph_nuc = readRDS(sprintf("%s/graph_for_simul_nuc_N1e8.rds", graph_path)) %>%
@@ -124,7 +120,6 @@ prob_nuc_aa = compute_expected_visits_from_probs(graph_nuc, start_prob_nuc) %>%
 
 sim_nuc_aa = count_visits_aa(walks_nuc_path, graph_nuc, nuc_to_aa)
 
-# --- notebook cell 3
 get_vs_data_de() %>% rename(v = aa) %>% group_by(v) %>%
     summarise(abundance = n(), fitness = mean(Fitness)) %>%
     mutate(size_cut = cut(abundance, breaks = c(1, 7, 31, 72))) -> aa_size
@@ -134,7 +129,6 @@ prob_nuc_aa %>%
     mutate(n_norm = n / sum(n, na.rm = TRUE)) %>%
     left_join(aa_size, by = "v") -> findability
 
-# --- notebook cell 4
 findability %>%
     ggplot(aes(x = sum_prob, y = n_norm)) +
     geom_point(shape = 16, size = 0.6, alpha = 0.8) +
@@ -145,7 +139,6 @@ findability %>%
     ylab("Encounter frequency normalized\nadaptive walks (log10)") +
     theme_linedraw2()
 
-# --- notebook cell 5
 ggsave(
     sprintf("figures/fig4c_phenotype_findability_recursive_nuc.pdf"),
     width = 2.9, height = 2.7)
@@ -157,7 +150,6 @@ ggsave(
 print(cor.test(findability$sum_prob, findability$n_norm, method = "spearman", exact = FALSE))
 cat("phenotypes:", nrow(findability), " visited in simulations:", sum(!is.na(findability$n)), "\n")
 
-# --- notebook cell 6
 graph_landscape <- readRDS("out_data/03.compare_aa_langscape_de/graph_nuc.rds")
 
 # Count one-step, nonsynonymous uphill edges by destination phenotype.
@@ -166,32 +158,26 @@ incoming_edges <- E(graph_landscape) %>% es_dt() %>%
     count(aa_to, name = "incom_degree") %>%
     rename(aa = aa_to)
 
-# --- notebook cell 7
 findability %>%
     filter(v %in% c("MEM", "LEM", "LEL")) %>%
     left_join(incoming_edges, by = c("v" = "aa")) %>%
     mutate(incom_degree = coalesce(incom_degree, 0L))
 
-# --- notebook cell 8
 findability  %>% 
 filter(v %in% c("MEM","LEM","LEL"))  %>% pull(sum_prob)  %>% sprintf("%f",.)
 
-# --- notebook cell 10
 findability  %>% 
 filter(v %in% c("LEL","LEM"))
 
-# --- notebook cell 12
 findability  %>% 
 filter(v %in% c("KEM"))
 
-# --- notebook cell 19
 degree_data <- incoming_edges %>%
     left_join(findability, by = c("aa" = "v"))
 
 degree_data %>% head()
 degree_data %>% dim()
 
-# --- notebook cell 20
 p_degree_abundance <- degree_data  %>% 
 ggplot(aes(y=incom_degree, x= abundance))+
 geom_point(alpha=0.25,position = position_jitter(width = 0.02,h=0))+
@@ -204,15 +190,11 @@ theme_linedraw2()
 
 p_degree_abundance
 
-# --- notebook cell 21
 degree_data  %>% pull(incom_degree)  %>% sd
 
-# --- notebook cell 22
 ggsave(sprintf("figures/figS6_incoming_paths_vs_abundance.pdf"), p_degree_abundance, width = 2.9, height = 2.7)
 ggsave(sprintf("figures/figS6_incoming_paths_vs_abundance.png"), p_degree_abundance, width = 2.9, height = 2.7, dpi = 300)
 
-# --- notebook cell 24
 cor.test(degree_data$incom_degree,degree_data$sum_prob, method = 'spearman')
 
-# --- notebook cell 26
 summary(lm(log10(incom_degree) ~ log10(abundance),data = degree_data))

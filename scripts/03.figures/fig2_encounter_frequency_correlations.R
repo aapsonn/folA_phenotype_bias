@@ -4,7 +4,6 @@
 # Code from 11.low10_balanced/figure_findability_correlations_6panel.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/fig2_encounter_frequency_correlations.R
 
-# --- notebook cell 1
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -16,7 +15,6 @@ suppressMessages({
 })
 
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/plotting_helpers.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
@@ -27,7 +25,6 @@ graph_path <- "out_data/03.compare_aa_langscape_de"
 fig_path <- "figures"
 dir.create("stats", showWarnings = FALSE)
 
-# --- notebook cell 2
 df_graphs <- data.frame(
     walk_path = c(
         "walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds",
@@ -44,7 +41,6 @@ df_graphs <- data.frame(
     stringsAsFactors = FALSE
 )
 
-# --- notebook cell 3
 parse_annotate_walks <- function(path_walks, path_graph) {
     graph <- readRDS(path_graph)
     vs_data <- graph %>% V %>% vs_dt
@@ -73,7 +69,6 @@ parse_annotate_walks <- function(path_walks, path_graph) {
         left_join(edge_data, by = "edge")
 }
 
-# --- notebook cell 4
 lapply(seq_len(nrow(df_graphs)), function(i) {
     parse_annotate_walks(
         file.path(out_path, df_graphs$walk_path[[i]]),
@@ -101,7 +96,6 @@ data_ep <- df_annotate %>%
 
 print(data_ep %>% count(landscape_label))
 
-# --- notebook cell 7
 format_p <- function(p) {
     if (p < 0.001) formatC(p, format = "e", digits = 1) else as.character(signif(p, 2))
 }
@@ -139,7 +133,6 @@ plot_ep_corr <- function(data, landscape_id, xvar, xlab, title = NULL, smooth_me
     p
 }
 
-# --- notebook cell 8
 p_original_abundance <- plot_ep_corr(data_ep, "original_nuc", "abundance", "Phenotype abundance", "Original DHFR landscape", "lm")
 p_flat_abundance     <- plot_ep_corr(data_ep, "flat_nuc",     "abundance", "Phenotype abundance", "Equal-fitness landscape", "lm")
 p_aa_abundance       <- plot_ep_corr(data_ep, "aa_any",       "abundance", "Phenotype abundance", "Equal-abundance landscape", "lm")
@@ -157,12 +150,10 @@ for (L in c("original_nuc", "flat_nuc", "aa_any")) for (X in c("abundance", "fit
 }
 sink()
 
-# --- notebook cell 9
 add_panel_margin <- function(p) {
     p + theme(plot.margin = margin(t = 12, r = 18, b = 16, l = 18))
 }
 
-# --- notebook cell 10
 fig_findability_correlations_6panel <- plot_grid(
     add_panel_margin(p_original_abundance), add_panel_margin(p_original_fitness),
     add_panel_margin(p_flat_abundance),     add_panel_margin(p_flat_fitness),
@@ -173,7 +164,6 @@ fig_findability_correlations_6panel <- plot_grid(
 fig(7.2, 9.4)
 fig_findability_correlations_6panel
 
-# --- notebook cell 11
 ggsave(file.path(fig_path, "fig2_findability_correlations_6panel.png"),
        fig_findability_correlations_6panel, width = 7.2, height = 9.4, dpi = 300)
 ggsave(file.path(fig_path, "fig2_findability_correlations_6panel.pdf"),

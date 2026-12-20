@@ -3,7 +3,6 @@
 # Code from 11.low10_balanced/figure_top_phenotype_groups_ep_abundance_fitness.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/figS4_top_phenotype_groups.R > stats/figS4_top_phenotype_groups.txt
 
-# --- notebook cell 1
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -15,7 +14,6 @@ suppressMessages({
 })
 
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/plotting_helpers.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
@@ -25,7 +23,6 @@ out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 fig_path <- "figures"
 
-# --- notebook cell 2
 parse_annotate_walks <- function(path_walks, path_graph) {
     graph <- readRDS(path_graph)
     vs_data <- graph %>% V %>% vs_dt
@@ -73,7 +70,6 @@ data_ep <- df_annotate %>%
 
 data_ep %>% summarise(phenotypes = n(), max_abundance = max(abundance), max_E_p = max(E_p), max_fitness = max(fitness))
 
-# --- notebook cell 3
 group_levels <- c(
     "Most abundant",
     "20 highest-fitness",
@@ -84,13 +80,11 @@ top_abundant <- data_ep %>%
     filter(abundance == max(abundance, na.rm = TRUE)) %>%
     mutate(group = "Most abundant")
 
-# --- notebook cell 4
 
 top_fitness <- data_ep %>%
     slice_max(order_by = fitness, n = 20, with_ties = FALSE) %>%
     mutate(group = "20 highest-fitness")
 
-# --- notebook cell 5
 
 top_ep <- data_ep %>%
     slice_max(order_by = E_p, n = 20, with_ties = FALSE) %>%
@@ -116,7 +110,6 @@ group_separators <- group_bounds$end[-nrow(group_bounds)] + 0.5
 print(selected_phenotypes %>% count(group))
 print(selected_phenotypes %>% select(group, aa, E_p, abundance, fitness), n = Inf)
 
-# --- notebook cell 6
 plot_data <- selected_phenotypes %>%
     select(group, aa, x_id, E_p, abundance, fitness) %>%
     pivot_longer(
@@ -141,7 +134,6 @@ plot_data <- selected_phenotypes %>%
 group_label_data <- group_bounds %>%
     mutate(x_id = factor(x_levels[round(mid)], levels = x_levels))
 
-# --- notebook cell 7
 p_group_header <- ggplot(group_label_data, aes(x = x_id, y = 1, label = group)) +
     geom_text(fontface = "plain", size = 15 / .pt) +
     geom_vline(xintercept = group_separators, linetype = "dashed", linewidth = 0.35, color = "grey50") +
@@ -188,7 +180,6 @@ p_top_phenotype_groups <- plot_grid(
 fig(11, 6.4)
 p_top_phenotype_groups
 
-# --- notebook cell 8
 ggsave(file.path(fig_path, "figS4_top_phenotype_groups_ep_abundance_fitness.png"),
        p_top_phenotype_groups, width = 11, height = 6.4, dpi = 300)
 ggsave(file.path(fig_path, "figS4_top_phenotype_groups_ep_abundance_fitness.pdf"),

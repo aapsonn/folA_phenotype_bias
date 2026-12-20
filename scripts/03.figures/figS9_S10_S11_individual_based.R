@@ -3,7 +3,6 @@
 # Code from 06.individual_based_simul_de/figure_abundance_ep_slope.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/figS9_S10_S11_individual_based.R > stats/figS9_S10_S11_individual_based.txt
 
-# --- notebook cell 1
 suppressMessages({
   library(tidyverse)
   library(data.table)
@@ -38,7 +37,6 @@ get_vs_data_de <- function() {
 cat('project_dir:', project_dir, '\n')
 cat('base_dir:', base_dir, '\n')
 
-# --- notebook cell 2
 time_files <- Sys.glob(file.path(base_dir, 'simulations', '*_time.rds'))
 if (length(time_files) == 0) {
   stop('No *_time.rds files found in ', file.path(base_dir, 'simulations'))
@@ -91,7 +89,6 @@ condition_aa_grid <- expand_grid(conditions_df, aa = aa_all)
 cat('Conditions:', nrow(conditions_df), '\n')
 cat('Viable phenotypes after excluding starts:', length(aa_all), '\n')
 
-# --- notebook cell 3
 # First generation a phenotype crosses 10% in each simulation.
 discovery <- time_sv %>%
   filter(start != SV) %>%
@@ -125,7 +122,6 @@ print(findability_full %>%
   count(pop_size, mut, Nu, n_sims) %>%
   arrange(pop_size, mut))
 
-# --- notebook cell 4
 format_p <- function(p) {
   if (p == 0) {
     '< 2.2e-16'
@@ -213,7 +209,6 @@ p_abundance_ep <- findability_full %>%
 
 p_abundance_ep
 
-# --- notebook cell 5
 ggsave(
   file.path(out_path, 'figS9_abundance_vs_encounter_frequency.pdf'),
   p_abundance_ep,
@@ -244,7 +239,6 @@ cat(file.path(out_path, 'figS9_abundance_vs_encounter_frequency.png'), '\n')
 cat(file.path(out_path, 'figS9_abundance_vs_encounter_frequency.svg'), '\n')
 cat('stats/figS9_abundance_ep_data.csv', '\n')
 
-# --- notebook cell 7
 data_cor_fitness <- findability_full %>%
   group_by(pop_size, mut, Nu) %>%
   summarize(
@@ -306,7 +300,6 @@ p_fitness_ep <- findability_full %>%
 
 p_fitness_ep
 
-# --- notebook cell 10
 rho_palette <- c('0.01' = 'skyblue3', '0.1' = 'blue', '1' = 'darkblue')
 
 rho_abundance_by_N <- data_cor %>%
@@ -378,7 +371,6 @@ p_rho_fitness_N <- rho_fitness_by_N %>%
 
 p_rho_fitness_N
 
-# --- notebook cell 11
 ggsave(
   file.path(out_path, 'figS10_abundance_ep_spearman_by_N.pdf'),
   p_rho_abundance_N,

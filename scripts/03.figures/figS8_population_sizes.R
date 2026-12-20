@@ -3,7 +3,6 @@
 # Code from 11.low10_balanced/figure_encounter_freq_vs_abundance_pop_sizes.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/figS8_population_sizes.R > stats/figS8_population_sizes.txt
 
-# --- notebook cell 0
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -15,7 +14,6 @@ suppressMessages({
 })
 
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/plotting_helpers.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
@@ -25,7 +23,6 @@ out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 my_palette  <- c("#0072B2", "#E69F00", "#009E73")
 
-# --- notebook cell 1
 df_graphs = data.frame(
     walk_path = c(
         "walks_nuc_N1e3_from_0.1lowest_balanced_100k.rds",
@@ -37,7 +34,6 @@ df_graphs = data.frame(
     N_exp  = c(3, 2, 1)
 )
 
-# --- notebook cell 2
 parse_annotate_walks = function(path_walks, path_graph) {
     graph   <- readRDS(path_graph)
     vs_data  <- graph %>% V %>% vs_dt
@@ -65,7 +61,6 @@ parse_annotate_walks = function(path_walks, path_graph) {
         left_join(edge_data, by = "edge")
 }
 
-# --- notebook cell 3
 lapply(1:nrow(df_graphs), function(S) {
     parse_annotate_walks(
         sprintf("%s/%s", out_path, df_graphs$walk_path[[S]]),
@@ -78,14 +73,12 @@ lapply(1:nrow(df_graphs), function(S) {
 
 print(xtabs(~graph, df_annotate))
 
-# --- notebook cell 4
 get_vs_data_de() %>%
     rename(aa.to = aa) %>%
     group_by(aa.to) %>%
     summarise(abundance = n(), fitness = mean(Fitness)) %>%
     mutate(size_cut = cut(abundance, breaks = c(1, 7, 31, 72))) -> aa_size
 
-# --- notebook cell 5
 # all (graph x aa.to) combinations so unvisited phenotypes get n=0
 get_vs_data_de() %>% select(aa.to = aa) %>% unique %>%
     cross_join(data.frame(graph = unique(df_annotate$graph),
@@ -105,7 +98,6 @@ df_annotate %>%
 data_encounter_freq <- data_encounter_freq %>%
     mutate(N_exp = factor(N_exp, levels = c(8, 4, 3, 2, 1)))
 
-# --- notebook cell 6
 # Fold difference in E_p between frequent (>=32 genotypes) and rare (<8 genotypes) phenotypes,
 # per population size: Wilcoxon rank-sum test on log10(E_p + 1); fold = 10^(location shift), CI likewise.
 data_encounter_freq %>%
@@ -125,7 +117,6 @@ data_encounter_freq %>%
 
 print(fold_differences, width = Inf)
 
-# --- notebook cell 9
 
 format_p <- function(p) {
     if (p == 0) "< 2.2e-16" else if (p < 0.001) formatC(p, format = "e", digits = 1) else as.character(signif(p, 2))
@@ -170,7 +161,6 @@ data_plot %>%
 
 print(data_cor %>% select(N_exp, rho, p_value))
 
-# --- notebook cell 10
 ggsave(sprintf("figures/figS8_encounter_freq_vs_abundance_pop_sizes.pdf"), width = 6, height = 2.2, device = cairo_pdf)
 ggsave(sprintf("figures/figS8_encounter_freq_vs_abundance_pop_sizes.png"), width = 6, height = 2.2, dpi = 300)
 ggsave(sprintf("figures/figS8_encounter_freq_vs_abundance_pop_sizes.svg"), width = 6, height = 2.2, device = svglite::svglite)

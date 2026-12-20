@@ -3,7 +3,6 @@
 # Code from 11.low10_balanced/figure_cumulative_final_fitness_nuc_vs_aa_any.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/fig3b_final_fitness.R > stats/fig3b_final_fitness.txt
 
-# --- notebook cell 0
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -21,7 +20,6 @@ out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 plot_cols <- c("Original DHFR landscape" = "black", "Equal-abundance landscape" = "red")
 
-# --- notebook cell 1
 df_graphs <- data.frame(
     walk_path = c(
         "walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds",
@@ -37,7 +35,6 @@ df_graphs <- data.frame(
 
 df_graphs
 
-# --- notebook cell 2
 parse_final_step_fitness <- function(path_walks, path_graph, graph_name, graph_label) {
     graph <- readRDS(path_graph)
 
@@ -75,7 +72,6 @@ parse_final_step_fitness <- function(path_walks, path_graph, graph_name, graph_l
         select(graph, graph_label, walkid, aa.to, final_fitness)
 }
 
-# --- notebook cell 3
 lapply(seq_len(nrow(df_graphs)), function(i) {
     parse_final_step_fitness(
         path_walks = sprintf("%s/%s", out_path, df_graphs$walk_path[[i]]),
@@ -96,7 +92,6 @@ data_final_fitness %>%
         .groups = "drop"
     )
 
-# --- notebook cell 4
 
 p <- data_final_fitness %>%
     ggplot(aes(x = final_fitness, color = graph_label)) +
@@ -113,7 +108,6 @@ p <- data_final_fitness %>%
 
 p
 
-# --- notebook cell 5
 endpoint_fitness_counts <- data_final_fitness %>%
     count(graph_label, aa.to, final_fitness, name = "walks") %>%
     group_by(graph_label) %>%
@@ -127,7 +121,6 @@ endpoint_fitness_counts <- data_final_fitness %>%
 endpoint_fitness_counts %>%
     filter(graph_label == "Equal-abundance landscape")
 
-# --- notebook cell 6
 endpoint_fitness_summary <- data_final_fitness %>%
     group_by(graph_label) %>%
     summarise(
@@ -148,6 +141,5 @@ wilcox.test(
     conf.int = TRUE
 )
 
-# --- notebook cell 7
 ggsave(sprintf("figures/fig3b_cumulative_final_fitness_nuc_vs_aa_any.pdf"), p, width = 2.8, height = 2.6)
 ggsave(sprintf("figures/fig3b_cumulative_final_fitness_nuc_vs_aa_any.png"), p, width = 2.8, height = 2.6, dpi = 300)

@@ -3,7 +3,6 @@
 # Code from 11.low10_balanced/figure_walks_fitness_trajectories.ipynb.
 # Run from the repository root:  Rscript scripts/03.figures/figS7_walk_fitness_trajectories.R > stats/figS7_walk_fitness_trajectories.txt
 
-# --- notebook cell 0
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -14,7 +13,6 @@ suppressMessages({
 })
 
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/plotting_helpers.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
@@ -23,7 +21,6 @@ suppressMessages({
 out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 
-# --- notebook cell 1
 df_graphs = data.frame(
     walk_path = c("walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds"),
     graph_path = c("graph_nuc.rds"),
@@ -31,7 +28,6 @@ df_graphs = data.frame(
     genotype_string_len = c(9)
 )
 
-# --- notebook cell 2
 parse_annotate_walks = function(path_walks, path_graph) {
     graph <- readRDS(path_graph)
     vs_data = graph %>% V %>% vs_dt
@@ -59,7 +55,6 @@ parse_annotate_walks = function(path_walks, path_graph) {
     sim2 %>% left_join(., edge_data, by = "edge")
 }
 
-# --- notebook cell 3
 lapply(1:nrow(df_graphs), function(S) {
     path_walks = sprintf("%s/%s", out_path, df_graphs$walk_path[[S]])
     path_graph = sprintf("%s/%s", graph_path, df_graphs$graph_path[[S]])
@@ -68,14 +63,12 @@ lapply(1:nrow(df_graphs), function(S) {
         mutate(walkid = paste(graph, walkid, sep = "_"))
 }) %>% rbindlist(fill = TRUE) -> steps_annotated
 
-# --- notebook cell 4
 set.seed(42)
 steps_annotated %>%
     filter(len == 6) %>%
     pull(walkid) %>%
     sample(100) -> sample_walkid
 
-# --- notebook cell 5
 steps_annotated %>%
     filter(walkid %in% sample_walkid) %>%
     bind_rows(
@@ -91,6 +84,5 @@ steps_annotated %>%
     xlab("Mutational step") +
     ylab("Fitness")
 
-# --- notebook cell 6
 ggsave(sprintf("figures/figS7_walks_fitness_trajectories.pdf"), width = 2.8, height = 2.3)
 ggsave(sprintf("figures/figS7_walks_fitness_trajectories.png"), width = 2.8, height = 2.3)

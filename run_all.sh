@@ -2,7 +2,7 @@
 # Author: Andrei Papkou (aapsonn@gmail.com)
 # Re-create all landscape files, figures and statistics from in_data/ and the precomputed
 # walk and simulation files in out_data/ (Zenodo). Run from the repository root in the
-# analysis environment (envs/analysis.yaml). Takes about 10 minutes.
+# analysis environment (envs/analysis.yaml). Takes about 5 minutes.
 # The adaptive walks (scripts/02.adaptive_walks/02.run_walks.sh) and the individual-based
 # simulations (scripts/05.individual_based/run_simulation_de.py) were run on a cluster and are not re-run here.
 set -e

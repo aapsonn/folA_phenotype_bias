@@ -17,7 +17,6 @@ suppressMessages({
     library(data.table)
 })
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
 })

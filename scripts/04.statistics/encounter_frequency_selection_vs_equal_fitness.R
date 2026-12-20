@@ -3,7 +3,6 @@
 # Code from 11.low10_balanced/figure_phenotype_findability_selection_vs_neutral.ipynb.
 # Run from the repository root:  Rscript scripts/04.statistics/encounter_frequency_selection_vs_equal_fitness.R > stats/encounter_frequency_selection_vs_equal_fitness.txt
 
-# --- notebook cell 0
 options(warn = -1)
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 
@@ -15,7 +14,6 @@ suppressMessages({
 })
 
 suppressMessages({
-    source("lib/save_read_fast.R")
     source("lib/plotting_helpers.R")
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
@@ -25,7 +23,6 @@ out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 my_palette = c("#0072B2", "#E69F00", "#009E73")
 
-# --- notebook cell 1
 df_graphs = data.frame(
     walk_path = c(
         "walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds",
@@ -39,7 +36,6 @@ df_graphs = data.frame(
     genotype_string_len = c(9, 9)
 )
 
-# --- notebook cell 2
 parse_annotate_walks = function(path_walks, path_graph) {
     graph <- readRDS(path_graph)
     vs_data = graph %>% V %>% vs_dt
@@ -69,7 +65,6 @@ parse_annotate_walks = function(path_walks, path_graph) {
     sim2 %>% left_join(., edge_data, by = "edge")
 }
 
-# --- notebook cell 3
 out_path <- "out_data/11.low10_balanced"
 graph_path <- "out_data/03.compare_aa_langscape_de"
 
@@ -81,13 +76,11 @@ lapply(1:nrow(df_graphs), function(S) {
         mutate(walkid = paste(graph, walkid, sep = "_"))
 }) %>% rbindlist(fill = TRUE) -> df_annotate
 
-# --- notebook cell 4
 get_vs_data_de() %>% rename(aa.to = aa) %>% group_by(aa.to) %>%
     summarise(n = n(), fitness = mean(Fitness)) %>%
     mutate(size_cut = cut(n, breaks = c(1, 7, 31, 72))) %>%
     select(aa.to, abundance = n, fitness, size_cut) -> aa_size
 
-# --- notebook cell 5
 data_encounter_freq = df_annotate %>%
     filter(graph %in% c("nuc_kimura")) %>%
     filter(aa.from != aa.to) %>%
@@ -96,7 +89,6 @@ data_encounter_freq = df_annotate %>%
     summarise(n = n()) %>%
     left_join(., aa_size)
 
-# --- notebook cell 9
 data_encounter_freq_neut = df_annotate %>%
     filter(graph %in% c("nuc_neutral")) %>%
     filter(aa.from != aa.to) %>%
@@ -105,7 +97,6 @@ data_encounter_freq_neut = df_annotate %>%
     summarise(n = n()) %>%
     left_join(., aa_size)
 
-# --- notebook cell 16
 print(dim(data_encounter_freq))
 data_encounter_freq  %>% 
 ungroup() %>% 
@@ -117,7 +108,6 @@ print("Correlation phenotype abundance vs. encounter frequency" );
 print(.);
 print(.$p.value)}
 
-# --- notebook cell 18
 print(dim(data_encounter_freq))
 data_encounter_freq  %>% 
 ungroup() %>% 
@@ -129,7 +119,6 @@ print("Correlation fitness vs. encounter frequency" );
 print(.);
 print(.$p.value)}
 
-# --- notebook cell 19
 print(dim(data_encounter_freq_neut))
 data_encounter_freq_neut  %>% 
 ungroup() %>% 
@@ -141,7 +130,6 @@ print("No selection: Correlation phenotype abundance vs. encounter frequency" );
 print(.);
 print(.$p.value)}
 
-# --- notebook cell 20
 # Wilcoxon test: rare vs frequent phenotypes â€” selection
 rare_sel  <- data_encounter_freq %>% filter(size_cut == '(1,7]')   %>% pull(n)
 freq_sel  <- data_encounter_freq %>% filter(size_cut == '(31,72]') %>% pull(n)
@@ -161,7 +149,6 @@ cat(sprintf("W = %.0f, p = %.3e, location shift estimate = %.3f (95%% CI: %.3f â
 
 cat(sprintf("fold difference frequent vs rare = %.2f (95%% CI: %.2f - %.2f)\n", 10^test_sel$estimate, 10^test_sel$conf.int[1], 10^test_sel$conf.int[2]))
 
-# --- notebook cell 22
 # Wilcoxon test: rare vs frequent phenotypes â€” neutral
 rare_neut <- data_encounter_freq_neut %>% filter(size_cut == '(1,7]')   %>% pull(n)
 freq_neut <- data_encounter_freq_neut %>% filter(size_cut == '(31,72]') %>% pull(n)
@@ -181,5 +168,4 @@ cat(sprintf("W = %.0f, p = %.3e, location shift estimate = %.3f (95%% CI: %.3f â
 
 cat(sprintf("fold difference frequent vs rare = %.2f (95%% CI: %.2f - %.2f)\n", 10^test_neut$estimate, 10^test_neut$conf.int[1], 10^test_neut$conf.int[2]))
 
-# --- notebook cell 23
 print(data_encounter_freq_neut  %>% arrange(-n) %>% head(20))
