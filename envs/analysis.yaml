@@ -1,0 +1,21 @@
+# Analysis environment: landscapes, adaptive walks, statistics and all figures.
+# Versions as used for the paper.
+name: folA_analysis
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.5.2
+  - r-igraph=2.1.4
+  - r-tidyverse=2.0.0
+  - r-dplyr=1.2.0
+  - r-ggplot2=4.0.2
+  - r-data.table=1.17.8
+  - r-cowplot=1.2.0
+  - r-ggtext=0.1.2
+  - r-reshape2=1.4.5
+  - r-scales=1.4.0
+  - r-stringdist=0.9.17
+  - r-foreach=1.5.2
+  - r-doparallel=1.0.17
+  - r-argparse          # walk script (cluster)
+  - r-svglite=2.2.2
+  - bioconductor-biostrings=2.78.0

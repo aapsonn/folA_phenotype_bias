@@ -1,0 +1,11 @@
+# Data and outputs go to Zenodo, not git. The folders are kept (empty) via .gitkeep.
+in_data/*
+!in_data/.gitkeep
+out_data/*
+!out_data/.gitkeep
+figures/*
+!figures/.gitkeep
+stats/*
+!stats/.gitkeep
+.ipynb_checkpoints/
+.Rhistory

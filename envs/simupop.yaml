@@ -1,0 +1,9 @@
+# Individual-based simulations only (scripts/05.individual_based/run_simulation_de.py).
+# simuPOP 1.1.10.9 needs an old Python, so it has its own environment.
+name: folA_simupop
+channels: [conda-forge]
+dependencies:
+  - python=3.9
+  - simupop=1.1.10.9
+  - numpy
+  - pandas              # 02.save_genotype_dict.py

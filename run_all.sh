@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Author: Andrei Papkou (aapsonn@gmail.com)
+# Re-create all landscape files, figures and statistics from in_data/ and the precomputed
+# walk and simulation files in out_data/ (Zenodo). Run from the repository root in the
+# analysis environment (envs/analysis.yaml). Takes about 10 minutes.
+# The adaptive walks (scripts/02.adaptive_walks/02.run_walks.sh) and the individual-based
+# simulations (scripts/05.individual_based/run_simulation_de.py) were run on a cluster and are not re-run here.
+set -e
+mkdir -p figures stats
+
+Rscript scripts/01.landscape/01.make_landscape.R
+Rscript scripts/01.landscape/02.aa_landscapes.R
+Rscript scripts/01.landscape/03.simulation_graphs.R
+Rscript scripts/02.adaptive_walks/01.define_start_genotypes.R
+
+for s in scripts/03.figures/*.R scripts/04.statistics/*.R; do
+    name=$(basename "$s" .R)
+    echo "$name"
+    Rscript "$s" > "stats/$name.txt"
+done
