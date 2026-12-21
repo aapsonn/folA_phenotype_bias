@@ -3,6 +3,9 @@ in_data/*
 !in_data/.gitkeep
 out_data/*
 !out_data/.gitkeep
+!out_data/06.individual_based_simul_de/
+out_data/06.individual_based_simul_de/*
+!out_data/06.individual_based_simul_de/genotype_ind_to_sv.csv
 figures/*
 !figures/.gitkeep
 stats/*
