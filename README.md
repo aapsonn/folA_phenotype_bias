@@ -11,6 +11,7 @@ envs/        analysis.yaml (R; all scripts except simuPOP)   simupop.yaml (Pytho
 lib/         helper functions (graph import, walks, plotting)
 in_data/     input data from Papkou et al. 2023 (Zenodo 13837982)          -> Zenodo, not in git
 out_data/    landscapes, adaptive walks, simulation summaries               -> Zenodo, not in git
+raw_simulations/  raw simuPOP output, one .tar.xz per condition (3.1 GB)    -> Zenodo (separate download), not in git
 scripts/
   00.download_fitness_data.R      fetch fitness_data_wt.csv from Zenodo, check MD5
   01.landscape/                   genotype landscape, equal-abundance landscapes, simulation graphs
@@ -97,15 +98,25 @@ python ../../scripts/05.individual_based/run_simulation_de.py \
     --n_gen 20000 --frequ_recording 1 --output_dir example_run
 ```
 
-Each run writes `<id>_haplonum.csv` (genotype counts per recorded generation) and `<id>_mutations.txt`.
-The paper uses 1,500 populations per condition, started from the genotypes in
-`1100_random_starts_nuc_seed123.csv` and `400_random_starts_nuc_seed123.csv`
-(cluster jobs: `scripts/05.individual_based/cluster/`). The runs of one condition are summarised with
+Each simulated population writes two files: `<id>_haplonum.csv` (genotype counts in every recorded generation)
+and `<id>_mutations.txt` (all mutations). The paper uses 1,500 populations per condition, started from the
+genotypes in `1100_random_starts_nuc_seed123.csv` and `400_random_starts_nuc_seed123.csv`
+(cluster jobs: `scripts/05.individual_based/cluster/`).
+
+The populations of each condition are then processed in batch:
+
+1. `calculate_10_fix_freq.r` → `<condition>_time.rds`: for every population, all genotypes that reached a frequency of at least 10%, with the earliest generation at which they crossed it (Figs. S9–S11).
+2. `make_last_gen_all.sh` → `last_gen_all.csv`: genotype counts in the last recorded generation of every population (Fig. S12).
+
+Both results are in `out_data/06.individual_based_simul_de/simulations/`. The raw output of all nine conditions is a separate download on Zenodo (`raw_simulations/`, 3.1 GB, one `.tar.xz` per condition). To process it again, from the repository root:
 
 ```
-Rscript ../../scripts/05.individual_based/calculate_10_fix_freq.r --folder example_run --pop_size 1000 --mut 1e-3
+cd raw_simulations
+md5sum -c n1000m1e-3.tar.xz.md5          # check the download
+tar xJf n1000m1e-3.tar.xz                # -> n1000m1e-3/<id>_haplonum.csv, <id>_mutations.txt
+Rscript ../scripts/05.individual_based/calculate_10_fix_freq.r --folder n1000m1e-3 --pop_size 1000 --mut 1e-3
+bash ../scripts/05.individual_based/cluster/make_last_gen_all.sh     # all unpacked conditions
 ```
 
-which writes `example_run_time.rds`, the first generation at which each genotype reaches a frequency of 10%.
-The raw output of all nine conditions is on Zenodo (`raw_simulations/*.tar.xz`).
+All raw files of the individual-based simulations take 3.1 GB compressed; unpacked, they require about 60 GB of disk space.
 

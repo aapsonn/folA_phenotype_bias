@@ -7,5 +7,7 @@ figures/*
 !figures/.gitkeep
 stats/*
 !stats/.gitkeep
+raw_simulations/*
+!raw_simulations/.gitkeep
 .ipynb_checkpoints/
 .Rhistory
