@@ -34,12 +34,54 @@ The adaptive walks (`scripts/02.adaptive_walks/02.run_walks.sh`) and the individ
 (`scripts/05.individual_based/`, environment `envs/simupop.yaml`) were run on a cluster; their outputs are in
 `out_data/` and are not re-run by `run_all.sh`.
 
+## Adaptive walks
+
+Random walks on a simulation graph (edges weighted by Kimura fixation probabilities), starting from the
+start genotypes. Example, 100,000 walks at N = 10^8 (12,500 walks on each of 8 threads):
+
+```
+cd out_data/11.low10_balanced
+Rscript ../../scripts/02.adaptive_walks/run_kimura_sim_from_given_points.r \
+    --graph ../03.compare_aa_langscape_de/graph_for_simul_nuc_N1e8.rds \
+    --start start_nuc_0.1lowest_balanced.rds \
+    --n 12500 --t 8 --out walks_example.rds
+```
+
+`--n` walks per thread, `--t` threads, `--seed` seed for drawing the start genotypes (default 123).
+The output is a list of walks (igraph edge sequences); each walk stops at a fitness peak or after 50 steps.
+The commands for all walks used in the paper are in `scripts/02.adaptive_walks/02.run_walks.sh`.
+
+## Individual-based simulations
+
+simuPOP simulations of one population, environment `envs/simupop.yaml`. Example, N = 1,000, µ = 10^-3,
+20,000 generations:
+
+```
+conda env create -f envs/simupop.yaml && conda activate folA_simupop
+cd out_data/06.individual_based_simul_de
+python ../../scripts/05.individual_based/run_simulation_de.py \
+    --starting_genotype TGTGAAGAG --pop_size 1000 --mut_rate 1e-3 \
+    --n_gen 20000 --frequ_recording 1 --output_dir example_run
+```
+
+Each run writes `<id>_haplonum.csv` (genotype counts per recorded generation) and `<id>_mutations.txt`.
+The paper uses 1,500 populations per condition, started from the genotypes in
+`1100_random_starts_nuc_seed123.csv` and `400_random_starts_nuc_seed123.csv`
+(cluster jobs: `scripts/05.individual_based/cluster/`). The runs of one condition are summarised with
+
+```
+Rscript ../../scripts/05.individual_based/calculate_10_fix_freq.r --folder example_run --pop_size 1000 --mut 1e-3
+```
+
+which writes `example_run_time.rds`, the first generation at which each genotype reaches a frequency of 10%.
+The raw output of all nine conditions is on Zenodo (`raw_simulations/*.tar.xz`).
+
 ## Input data (`in_data/`, from Zenodo 13837982)
 
 | File | Content |
 |---|---|
 | `fitness_data_wt.csv` | fitness of all genotypes incl. wild type |
-| `graph_largest_component.rds` | directed single-nucleotide genotype graph (largest component) |
+| `graph_largest_component.rds` | genotype graph (largest connected component) |
 
 ## Figures and scripts
 
@@ -63,8 +105,3 @@ The adaptive walks (`scripts/02.adaptive_walks/02.run_walks.sh`) and the individ
 | S12 | `figS12_kem_endpoint.R` |
 
 Statistics in the text without a figure: `scripts/04.statistics/encounter_frequency_selection_vs_equal_fitness.R`.
-
-## Notes
-
-- Points in some scatter plots are jittered without a fixed seed, so point positions differ slightly between runs.
-- Encounter frequency E_P counts each phenotype once per adaptive walk (amino-acid-changing arrivals).

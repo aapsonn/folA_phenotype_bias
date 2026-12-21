@@ -2,7 +2,7 @@
 # Step 1. Genotype landscape and metadata.
 # From the DHFR fitness data and the genotype graph of Papkou et al. 2023 (Zenodo 13837982):
 #   in_data/fitness_data_wt.csv           fitness of all genotypes (incl. wild type)
-#   in_data/graph_largest_component.rds   directed single-nucleotide graph (largest component)
+#   in_data/graph_largest_component.rds   genotype graph (largest connected component)
 # Writes out_data/00.make_network/* and out_data/03.compare_aa_langscape_de/graph_nuc.rds (D/E genotype landscape).
 # Code from 00.make_network/01.script.ipynb and 05.analyse_sets/01.synonymous_set.ipynb.
 # Run from the repository root:  Rscript scripts/01.landscape/01.make_landscape.R
