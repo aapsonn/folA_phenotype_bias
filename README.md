@@ -40,8 +40,6 @@ The adaptive walks (`scripts/02.adaptive_walks/02.run_walks.sh`) and the individ
 |---|---|
 | `fitness_data_wt.csv` | fitness of all genotypes incl. wild type |
 | `graph_largest_component.rds` | directed single-nucleotide genotype graph (largest component) |
-| `distDF_fitness.rds` | fitness of all single-nucleotide genotype pairs |
-| `fitness_diff_wald_test_data.RDS` | test of the fitness difference of each pair (edge p-values) |
 
 ## Figures and scripts
 
