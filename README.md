@@ -4,6 +4,9 @@ Andrei Papkou (aapsonn@gmail.com)
 
 Code to reproduce the results, statistics and figures of the manuscript. Input data is taken from the previous study Papkou et al. 2023 (*Science* 382, eadh3860; data on Zenodo, record 13837982).
 
+Data, simulation results and an archived copy of this repository are on Zenodo:
+[10.5281/zenodo.25482637](https://doi.org/10.5281/zenodo.25482637).
+
 ## Layout
 
 ```
@@ -33,7 +36,11 @@ run_all.sh          re-creates out_data/, figures/ and stats/ (~5 min)
 
 The run re-creates the results, including the graphs, analyses, statistics and figures. It can be run on any modern PC or laptop. It does not re-run the adaptive walks or the individual-based simulations; for these (especially the individual-based simulations), use an HPC cluster or cloud computing. Examples are given below.
 
+Download `in_data.zip` and `adaptive_walks_and_summaries.zip` from Zenodo
+([10.5281/zenodo.25482637](https://doi.org/10.5281/zenodo.25482637)) and unpack both in the repository root:
+
 ```
+unzip in_data.zip && unzip adaptive_walks_and_summaries.zip
 conda env create -f envs/analysis.yaml && conda activate folA_analysis
 ./run_all.sh                      # from the repository root
 ```
