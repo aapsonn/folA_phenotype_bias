@@ -25,7 +25,7 @@ run_all.sh   re-creates everything except walks and simulations (~5 min)
 
 ## Run
 
-The run will re-create the reuslts, including constracting graphs, analysis, stats and figures. It can be run on any modern PC/laptop. It will not re-run adaptive walks or individual-based simulations. For these (and especially for individual based simulations), use HPC or cloud computing. The examples are given below.   
+The run re-creates the results, including the graphs, analyses, statistics and figures. It can be run on any modern PC or laptop. It does not re-run the adaptive walks or the individual-based simulations; for these (especially the individual-based simulations), use an HPC cluster or cloud computing. Examples are given below.
 
 ```
 conda env create -f envs/analysis.yaml && conda activate folA_analysis
