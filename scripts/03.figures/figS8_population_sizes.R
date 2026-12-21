@@ -19,8 +19,8 @@ suppressMessages({
     source("lib/analyse_networks.R")
 })
 
-out_path <- "out_data/11.low10_balanced"
-graph_path <- "out_data/03.compare_aa_langscape_de"
+out_path <- "adaptive_walks"
+graph_path <- "out_data/landscape"
 my_palette  <- c("#0072B2", "#E69F00", "#009E73")
 
 df_graphs = data.frame(

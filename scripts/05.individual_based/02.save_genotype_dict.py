@@ -6,7 +6,7 @@ import os
 import numpy as np
 import pandas as pd
 
-D = "out_data/06.individual_based_simul_de"
+D = "individual_based"
 
 df = pd.read_csv(os.path.join(D, "fitness_all_decoded_de.csv"))
 

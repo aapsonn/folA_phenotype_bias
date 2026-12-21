@@ -18,8 +18,8 @@ suppressMessages({
     source("lib/analyse_networks.R")
 })
 
-out_path <- "out_data/11.low10_balanced"
-graph_path <- "out_data/03.compare_aa_langscape_de"
+out_path <- "adaptive_walks"
+graph_path <- "out_data/landscape"
 
 df_graphs = data.frame(
     walk_path = c("walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds"),

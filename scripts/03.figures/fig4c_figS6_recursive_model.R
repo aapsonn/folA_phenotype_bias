@@ -18,8 +18,8 @@ suppressMessages({
     source("lib/analyse_networks.R")
 })
 
-out_path <- "out_data/11.low10_balanced"
-graph_path <- "out_data/03.compare_aa_langscape_de"
+out_path <- "adaptive_walks"
+graph_path <- "out_data/landscape"
 my_palette = c("#0072B2", "#E69F00", "#009E73")
 
 break_cycles = function(graph) {
@@ -105,7 +105,7 @@ count_visits_aa = function(path_walks, graph, nuc_to_aa) {
 
 walks_nuc_path = sprintf("%s/walks_nuc_N1e8_from_0.1lowest_balanced_100k.rds", out_path)
 
-graph_nuc = readRDS(sprintf("%s/graph_for_simul_nuc_N1e8.rds", graph_path)) %>%
+graph_nuc = readRDS("out_data/simulation_inputs/graph_for_simul_nuc_N1e8.rds") %>%
     break_cycles()
 
 nuc_to_aa = import_network() %>% V %>% vs_dt %>% select(v = name, aa)
@@ -150,7 +150,7 @@ ggsave(
 print(cor.test(findability$sum_prob, findability$n_norm, method = "spearman", exact = FALSE))
 cat("phenotypes:", nrow(findability), " visited in simulations:", sum(!is.na(findability$n)), "\n")
 
-graph_landscape <- readRDS("out_data/03.compare_aa_langscape_de/graph_nuc.rds")
+graph_landscape <- readRDS("out_data/landscape/graph_nuc.rds")
 
 # Count one-step, nonsynonymous uphill edges by destination phenotype.
 incoming_edges <- E(graph_landscape) %>% es_dt() %>%

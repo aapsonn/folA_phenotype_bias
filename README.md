@@ -7,11 +7,16 @@ Code to reproduce the results, statistics and figures of the manuscript. Input d
 ## Layout
 
 ```
-envs/        analysis.yaml (R; all scripts except simuPOP)   simupop.yaml (Python 3.9, simuPOP 1.1.10.9)
-lib/         helper functions (graph import, walks, plotting)
-in_data/     input data from Papkou et al. 2023 (Zenodo 13837982)          -> Zenodo, not in git
-out_data/    landscapes, adaptive walks, simulation summaries               -> Zenodo, not in git
-raw_simulations/  raw simuPOP output, one .tar.xz per condition (3.1 GB)    -> Zenodo (separate download), not in git
+envs/               analysis.yaml (R; all scripts except simuPOP)   simupop.yaml (Python 3.9, simuPOP 1.1.10.9)
+lib/                helper functions (graph import, walks, plotting)
+in_data/            input data from Papkou et al. 2023 (Zenodo 13837982)              -> Zenodo
+adaptive_walks/     adaptive walks (walks_*.rds; run on a cluster)                     -> Zenodo
+individual_based/   simuPOP input files; genotype_ind_to_sv.csv (in git);
+  summaries/        summaries of the individual-based simulations (cluster)           -> Zenodo
+raw_simulations/    raw simuPOP output, one .tar.xz per condition (3.1 GB)            -> Zenodo (separate download)
+out_data/           re-created by run_all.sh:
+  landscape/        genotype metadata, genotype graphs, equal-abundance landscape
+  simulation_inputs/  graphs for the adaptive walks, start genotypes
 scripts/
   00.download_fitness_data.R      fetch fitness_data_wt.csv from Zenodo, check MD5
   01.landscape/                   genotype landscape, equal-abundance landscapes, simulation graphs
@@ -19,9 +24,9 @@ scripts/
   03.figures/                     one script per figure (or group of figures)
   04.statistics/                  statistics quoted in the text without a figure
   05.individual_based/            simuPOP input files and simulation script (cluster)
-figures/     figure panels (PDF/PNG/SVG); final figures were assembled from these
-stats/       printed output of each script (tests, tables, numbers in the text)
-run_all.sh   re-creates everything except walks and simulations (~5 min)
+figures/            figure panels (PDF/PNG/SVG), re-created by run_all.sh; final figures were assembled from these
+stats/              printed output of each script (tests, tables, numbers in the text), re-created by run_all.sh
+run_all.sh          re-creates out_data/, figures/ and stats/ (~5 min)
 ```
 
 ## Run
@@ -66,7 +71,7 @@ Statistics in the text without a figure: `scripts/04.statistics/encounter_freque
 
 The adaptive walks (`scripts/02.adaptive_walks/02.run_walks.sh`) and the individual-based simulations
 (`scripts/05.individual_based/`, environment `envs/simupop.yaml`) were run on a cluster; their outputs are in
-`out_data/` and are not re-run by `run_all.sh`.
+`adaptive_walks/` and `individual_based/summaries/` and are not re-run by `run_all.sh`.
 
 ## Adaptive walks
 
@@ -74,10 +79,10 @@ Random walks on a simulation graph (edges weighted by Kimura fixation probabilit
 start genotypes. Example, 100,000 walks at N = 10^8 (12,500 walks on each of 8 threads):
 
 ```
-cd out_data/11.low10_balanced
-Rscript ../../scripts/02.adaptive_walks/run_kimura_sim_from_given_points.r \
-    --graph ../03.compare_aa_langscape_de/graph_for_simul_nuc_N1e8.rds \
-    --start start_nuc_0.1lowest_balanced.rds \
+cd adaptive_walks
+Rscript ../scripts/02.adaptive_walks/run_kimura_sim_from_given_points.r \
+    --graph ../out_data/simulation_inputs/graph_for_simul_nuc_N1e8.rds \
+    --start ../out_data/simulation_inputs/start_nuc_0.1lowest_balanced.rds \
     --n 12500 --t 8 --out walks_example.rds
 ```
 
@@ -92,8 +97,8 @@ simuPOP simulations of one population, environment `envs/simupop.yaml`. Example,
 
 ```
 conda env create -f envs/simupop.yaml && conda activate folA_simupop
-cd out_data/06.individual_based_simul_de
-python ../../scripts/05.individual_based/run_simulation_de.py \
+cd individual_based
+python ../scripts/05.individual_based/run_simulation_de.py \
     --starting_genotype TGTGAAGAG --pop_size 1000 --mut_rate 1e-3 \
     --n_gen 20000 --frequ_recording 1 --output_dir example_run
 ```
@@ -108,7 +113,7 @@ The populations of each condition are then processed in batch:
 1. `calculate_10_fix_freq.r` → `<condition>_time.rds`: for every population, all genotypes that reached a frequency of at least 10%, with the earliest generation at which they crossed it (Figs. S9–S11).
 2. `make_last_gen_all.sh` → `last_gen_all.csv`: genotype counts in the last recorded generation of every population (Fig. S12).
 
-Both results are in `out_data/06.individual_based_simul_de/simulations/`. The raw output of all nine conditions is a separate download on Zenodo (`raw_simulations/`, 3.1 GB, one `.tar.xz` per condition). To process it again, from the repository root:
+Both results are in `individual_based/summaries/`. The raw output of all nine conditions is a separate download on Zenodo (`raw_simulations/`, 3.1 GB, one `.tar.xz` per condition). To process it again, from the repository root:
 
 ```
 cd raw_simulations

@@ -2,7 +2,7 @@
 # Step 4. Start genotypes of the adaptive walks: the 40 lowest-fitness phenotypes with D and the
 # 40 with E at position 27 (80 phenotypes), and all genotypes encoding them.
 # Code from 11.low10_balanced/01.define_start_genotypes.ipynb.
-# Writes out_data/11.low10_balanced/start_aa_0.1lowest_balanced.rds, start_nuc_0.1lowest_balanced.rds
+# Writes out_data/simulation_inputs/start_aa_0.1lowest_balanced.rds, start_nuc_0.1lowest_balanced.rds
 # Run from the repository root:  Rscript scripts/02.adaptive_walks/01.define_start_genotypes.R
 
 options(warn = -1)
@@ -13,10 +13,10 @@ suppressMessages({
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
 })
-out_path <- "out_data/11.low10_balanced"
+out_path <- "out_data/simulation_inputs"
 dir.create(out_path, showWarnings = FALSE, recursive = TRUE)
 
-aa_graph <- readRDS("out_data/03.compare_aa_langscape_de/graph_mean_aa_any.rds")
+aa_graph <- readRDS("out_data/landscape/graph_mean_aa_any.rds")
 
 vs <- aa_graph %>% V %>% vs_dt
 

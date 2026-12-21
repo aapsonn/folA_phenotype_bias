@@ -1,7 +1,7 @@
 # Author: Andrei Papkou (aapsonn@gmail.com)
 # Step 3. Graphs for the adaptive-walk simulations (Kimura fixation probabilities; equal-fitness control).
 # Code from 03.compare_aa_langscape_de/02.prepare_adj_matrix.ipynb (cells 1, 4, 5, 8, 10, 11).
-# Writes out_data/03.compare_aa_langscape_de/graph_for_simul_*.rds
+# Reads out_data/landscape/graph_nuc.rds, graph_mean_aa_any.rds; writes out_data/simulation_inputs/graph_for_simul_*.rds
 # Run from the repository root:  Rscript scripts/01.landscape/03.simulation_graphs.R
 
 options(warn = -1)
@@ -14,7 +14,9 @@ suppressMessages({
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
 })
-out_path <- "out_data/03.compare_aa_langscape_de"
+in_path <- "out_data/landscape"
+out_path <- "out_data/simulation_inputs"
+dir.create(out_path, showWarnings = FALSE, recursive = TRUE)
 
 # (1-math.exp(-2*s))/(1-math.exp(-2*N*s))
 kimura.fp = function (s,N){
@@ -73,16 +75,16 @@ prepare_graph_for_simulation = function(graph,N,keep_peaks = T){
 }
 
 # genotype landscape, N = 1e8 (main simulations)
-Gn = readRDS(file = sprintf("%s/graph_nuc.rds", out_path))
+Gn = readRDS(file = sprintf("%s/graph_nuc.rds", in_path))
 saveRDS(prepare_graph_for_simulation (Gn,N=1e8,keep_peaks = T),sprintf("%s/graph_for_simul_nuc_N1e8.rds",out_path))
 
 # equal-abundance landscape, N = 1e8
-Gma = readRDS(sprintf("%s/graph_mean_aa_any.rds",out_path))
+Gma = readRDS(sprintf("%s/graph_mean_aa_any.rds",in_path))
 
 saveRDS( prepare_graph_for_simulation(Gma,N=1e8,keep_peaks = T), sprintf("%s/graph_for_simul_mean_any_N1e8.rds",out_path))
 
 # genotype landscape, N = 1e3, 1e2, 1e1 (Fig. S8)
-Gn = readRDS(file = sprintf("%s/graph_nuc.rds", out_path))
+Gn = readRDS(file = sprintf("%s/graph_nuc.rds", in_path))
 saveRDS(prepare_graph_for_simulation (Gn,N=1e3,keep_peaks = T),sprintf("%s/graph_for_simul_nuc_N1e3.rds",out_path))
 
 saveRDS(prepare_graph_for_simulation (Gn,N=1e2,keep_peaks = T),sprintf("%s/graph_for_simul_nuc_N1e2.rds",out_path))
@@ -105,6 +107,6 @@ prepare_graph_for_simulation_neutral = function(graph,N){
     return(graph_combined)
 }
 
-Gn = readRDS(file = sprintf("%s/graph_nuc.rds", out_path))
+Gn = readRDS(file = sprintf("%s/graph_nuc.rds", in_path))
 
 saveRDS( prepare_graph_for_simulation_neutral(Gn,N=1e8), sprintf("%s/graph_for_simul_nuc_N1e8_neutral.rds",out_path))

@@ -1,7 +1,7 @@
 # Author: Andrei Papkou (aapsonn@gmail.com)
 # Step 2. Amino-acid ("equal-abundance") landscape.
 # Code from 03.compare_aa_langscape_de/01.dna_vs_aa_landscape.ipynb (cells 14, 15, 18, 19, 34).
-# Writes out_data/03.compare_aa_langscape_de/graph_mean_aa_any.rds
+# Writes out_data/landscape/graph_mean_aa_any.rds
 # Run from the repository root:  Rscript scripts/01.landscape/02.aa_landscapes.R
 
 options(warn = -1)
@@ -14,7 +14,7 @@ suppressMessages({
     source("lib/import_networks.R")
     source("lib/analyse_networks.R")
 })
-out_path <- "out_data/03.compare_aa_langscape_de"
+out_path <- "out_data/landscape"
 dir.create(out_path, showWarnings = FALSE, recursive = TRUE)
 
 

@@ -16,8 +16,8 @@ suppressMessages({
     source("lib/plotting_helpers.R")
 })
 
-out_path <- "out_data/11.low10_balanced"
-graph_path <- "out_data/03.compare_aa_langscape_de"
+out_path <- "adaptive_walks"
+graph_path <- "out_data/landscape"
 plot_cols <- c("Original DHFR landscape" = "black", "Equal-abundance landscape" = "red")
 
 df_graphs <- data.frame(

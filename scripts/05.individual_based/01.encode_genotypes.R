@@ -1,6 +1,6 @@
 # Author: Andrei Papkou (aapsonn@gmail.com)
 # Individual-based simulations, step 1: fitness of all 4^9 genotypes (D/E landscape; others fitness 0),
-# nucleotides encoded 0-3 for simuPOP. Writes out_data/06.individual_based_simul_de/fitness_all_decoded_de.csv
+# nucleotides encoded 0-3 for simuPOP. Writes individual_based/fitness_all_decoded_de.csv
 # Code from 06.individual_based_simul_de/00.encode_genotypes_atcg.r.
 # Run from the repository root:  Rscript scripts/05.individual_based/01.encode_genotypes.R
 
@@ -50,5 +50,5 @@ data$fitness = exp(data$fitness)
 
 print(dim(data))
 
-write.csv(data, file = "out_data/06.individual_based_simul_de/fitness_all_decoded_de.csv", quote = F, row.names = F)
+write.csv(data, file = "individual_based/fitness_all_decoded_de.csv", quote = F, row.names = F)
 

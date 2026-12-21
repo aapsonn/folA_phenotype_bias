@@ -5,7 +5,7 @@ suppressMessages(library(igraph))
 import_network = function (){
     require (igraph)
     
-    path = "out_data/00.make_network/graph01.RDS"
+    path = "out_data/landscape/graph01.RDS"
     
     return (readRDS (path))
                     
@@ -14,7 +14,7 @@ import_network = function (){
 import_network_de = function (){
     require (igraph)
     
-    path = "out_data/03.compare_aa_langscape_de/graph_nuc.rds"
+    path = "out_data/landscape/graph_nuc.rds"
     
     return (readRDS (path))
                     
@@ -28,21 +28,21 @@ get_threshold = function (){
 
 get_vs_data_de = function(){
 
-    path = "out_data/00.make_network/vertices_metadata_de.RDS"
+    path = "out_data/landscape/vertices_metadata_de.RDS"
     return (readRDS(path))
     
     }
 
 get_es_data_de = function(){
 
-    path = "out_data/00.make_network/edge_metadata_de.RDS"
+    path = "out_data/landscape/edge_metadata_de.RDS"
     return (readRDS(path))
     
     }
 
 get_code = function(){
 
-    path = "out_data/00.make_network/genetic_code.rds"
+    path = "out_data/landscape/genetic_code.rds"
     return (readRDS(path))
 
 
@@ -50,7 +50,7 @@ get_code = function(){
 
 get_lib_data = function(){
 
-    path = "out_data/00.make_network/lib_metadata.RDS"
+    path = "out_data/landscape/lib_metadata.RDS"
     return (readRDS(path))
 
 
@@ -58,7 +58,7 @@ get_lib_data = function(){
 
 get_lib_data_de = function(){
 
-    path = "out_data/00.make_network/lib_metadata_de.RDS"
+    path = "out_data/landscape/lib_metadata_de.RDS"
     return (readRDS(path))
 
 
@@ -68,4 +68,4 @@ get_lib_data_de = function(){
 #     melt(value.name="aa") %>% 
 #     rownames_to_column (var = "codon") 
 
-# saveRDS(genetic_code, "out_data/00.make_network/genetic_code.rds" )
+# saveRDS(genetic_code, "out_data/landscape/genetic_code.rds" )

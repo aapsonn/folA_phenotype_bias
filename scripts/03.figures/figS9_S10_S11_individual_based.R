@@ -13,7 +13,7 @@ svg_device <- if (requireNamespace('svglite', quietly = TRUE)) svglite::svglite 
 
 pdf(NULL)  # no Rplots.pdf; figures are written with ggsave
 project_dir <- "out_data"
-base_dir <- "out_data/06.individual_based_simul_de"
+base_dir <- "individual_based"
 out_path <- "figures"
 dir.create("stats", showWarnings = FALSE)
 
@@ -31,15 +31,15 @@ fig <- function(width, height) {
 }
 
 get_vs_data_de <- function() {
-  readRDS(file.path(project_dir, '00.make_network', 'vertices_metadata_de.RDS'))
+  readRDS(file.path(project_dir, 'landscape', 'vertices_metadata_de.RDS'))
 }
 
 cat('project_dir:', project_dir, '\n')
 cat('base_dir:', base_dir, '\n')
 
-time_files <- Sys.glob(file.path(base_dir, 'simulations', '*_time.rds'))
+time_files <- Sys.glob(file.path(base_dir, 'summaries', '*_time.rds'))
 if (length(time_files) == 0) {
-  stop('No *_time.rds files found in ', file.path(base_dir, 'simulations'))
+  stop('No *_time.rds files found in ', file.path(base_dir, 'summaries'))
 }
 
 message('Loading ', length(time_files), ' simulation threshold files ...')

@@ -5,8 +5,8 @@
 
 pdf(NULL)  # no Rplots.pdf
 suppressMessages({library(data.table); library(ggplot2)})
-d <- fread('out_data/06.individual_based_simul_de/simulations/last_gen_all.csv', colClasses = list(character = c('simulation_id', 'start')))
-g <- fread('out_data/06.individual_based_simul_de/genotype_ind_to_sv.csv')
+d <- fread('individual_based/summaries/last_gen_all.csv', colClasses = list(character = c('simulation_id', 'start')))
+g <- fread('individual_based/genotype_ind_to_sv.csv')
 kem <- g[aa == 'KEM', genotype_ind]
 stopifnot(length(kem) == 4)
 p <- d[, .(kem_freq = sum(count[genotype_ind %in% kem]) / sum(count), total = sum(count)), by = .(pop_size, mut, simulation_id)]

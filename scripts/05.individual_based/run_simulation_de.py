@@ -1,7 +1,7 @@
 # Author: Andrei Papkou (aapsonn@gmail.com)
 # Individual-based simulation of one population with simuPOP (envs/simupop.yaml).
-# Run from out_data/06.individual_based_simul_de/ (reads fitness_dictionary_de.npy, genotype_dictionary_de.npy), e.g.
-#   python ../../scripts/05.individual_based/run_simulation_de.py --starting_genotype TGTGAAGAG \
+# Run from individual_based/ (reads fitness_dictionary_de.npy, genotype_dictionary_de.npy), e.g.
+#   python ../scripts/05.individual_based/run_simulation_de.py --starting_genotype TGTGAAGAG \
 #          --pop_size 1000 --mut_rate 1e-4 --n_gen 20000 --frequ_recording 5 --output_dir simulations/n1000m1e-4
 # Start genotypes: 1100_random_starts_nuc_seed123.csv + 400_random_starts_nuc_seed123.csv (1,500 populations per condition).
 

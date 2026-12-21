@@ -16,8 +16,8 @@ suppressMessages({
     source("lib/analyse_networks.R")
 })
 
-out_path <- "out_data/11.low10_balanced"
-graph_path <- "out_data/03.compare_aa_langscape_de"
+out_path <- "adaptive_walks"
+graph_path <- "out_data/landscape"
 
 get_es_data_de() %>%
     ggplot(aes(x = cut(Fitness_from, breaks = c(-0.51, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.4)), y = Fitness_diff)) +
