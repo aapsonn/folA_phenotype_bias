@@ -21,7 +21,7 @@ out_data/           re-created by run_all.sh:
   landscape/        genotype metadata, genotype graphs, equal-abundance landscape
   simulation_inputs/  graphs for the adaptive walks, start genotypes
 scripts/
-  00.download_fitness_data.R      fetch fitness_data_wt.csv from Zenodo, check MD5
+  00.download_data.sh             download in_data/ and the walks + simulation summaries from Zenodo
   01.landscape/                   genotype landscape, equal-abundance landscapes, simulation graphs
   02.adaptive_walks/              start genotypes, walk script and the commands used (cluster)
   03.figures/                     one script per figure (or group of figures)
@@ -36,11 +36,11 @@ run_all.sh          re-creates out_data/, figures/ and stats/ (~5 min)
 
 The run re-creates the results, including the graphs, analyses, statistics and figures. It can be run on any modern PC or laptop. It does not re-run the adaptive walks or the individual-based simulations; for these (especially the individual-based simulations), use an HPC cluster or cloud computing. Examples are given below.
 
-Download `in_data.zip` and `adaptive_walks_and_summaries.zip` from Zenodo
-([10.5281/zenodo.25482637](https://doi.org/10.5281/zenodo.25482637)) and unpack both in the repository root:
+`scripts/00.download_data.sh` downloads `in_data.zip` and `adaptive_walks_and_summaries.zip` from Zenodo
+([10.5281/zenodo.25482637](https://doi.org/10.5281/zenodo.25482637)), checks their MD5 and unpacks them in the repository root:
 
 ```
-unzip in_data.zip && unzip adaptive_walks_and_summaries.zip
+bash scripts/00.download_data.sh
 conda env create -f envs/analysis.yaml && conda activate folA_analysis
 ./run_all.sh                      # from the repository root
 ```

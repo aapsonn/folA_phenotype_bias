@@ -18,3 +18,5 @@ stats/*
 !stats/.gitkeep
 .ipynb_checkpoints/
 .Rhistory
+/in_data.zip
+/adaptive_walks_and_summaries.zip
