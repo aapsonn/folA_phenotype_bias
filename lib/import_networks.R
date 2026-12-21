@@ -26,20 +26,6 @@ get_threshold = function (){
     
     }
 
-get_vs_data = function(){
-
-    path = "out_data/00.make_network/vertices_metadata.RDS"
-    return (readRDS(path))
-    
-    }
-
-get_es_data = function(){
-
-    path = "out_data/00.make_network/edge_metadata.RDS"
-    return (readRDS(path))
-    
-    }
-
 get_vs_data_de = function(){
 
     path = "out_data/00.make_network/vertices_metadata_de.RDS"
